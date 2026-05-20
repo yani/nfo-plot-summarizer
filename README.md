@@ -36,7 +36,16 @@ docker run -d \
 ### Docker compose
 
 ```
-... todo
+services:
+  nfo-plot-summarizer:
+    image: yanikore/nfo-plot-summarizer
+    container_name: nfo-plot-summarizer
+    environment:
+      - SLEEP_TIME=300
+      - LLM_MODEL=t5-small
+    volumes:
+      - /path/to/media:/media
+    restart: unless-stopped
 ```
 
 ### Docker build
